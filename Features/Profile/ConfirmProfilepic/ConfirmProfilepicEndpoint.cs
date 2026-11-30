@@ -16,6 +16,7 @@ public static class ConfirmProfilepicEndpoint
             var command = new ConfirmProfilepicCommand(Guid.Parse(userId), request.Key);
             Console.WriteLine("Profile Picture Command send");
             var result = await sender.Send(command);
+            Console.WriteLine($"PROFILE PIC STATUS {result}");
             return Results.Ok(result);
         });
     }

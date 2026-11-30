@@ -4,5 +4,6 @@ public record PostResponse(
     Guid Id,
     DateTime CreatedAt,
     string? Content,
+    IEnumerable<Uri>? Images,
     AuthorResponse Author
 );

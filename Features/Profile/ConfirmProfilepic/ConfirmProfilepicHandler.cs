@@ -37,7 +37,6 @@ public class ConfirmProfilepicHandler(
             await context.SaveChangesAsync(ct);
             return ConfirmProfilepicResult.NotFound;
         }
-
         if (blobProps.ContentLength > specOptions.MaxFileSize)
         {
             storageFile.Reject();
@@ -52,11 +51,14 @@ public class ConfirmProfilepicHandler(
         {
             storageFile.Reject();
             await context.SaveChangesAsync(ct);
+            Console.WriteLine("Invalid avatar", validationResult);
             return validationResult switch
             {
                 ImageValidationResult.SizeTooBig => ConfirmProfilepicResult.TooBig,
                 ImageValidationResult.ResolutionTooBig => ConfirmProfilepicResult.TooBig,
-                _ => ConfirmProfilepicResult.WrongType
+                ImageValidationResult.WrongFormat => ConfirmProfilepicResult.WrongType,
+                ImageValidationResult.Invalid => ConfirmProfilepicResult.Invalid,
+                _=> ConfirmProfilepicResult.NotFound
             };
         }
 

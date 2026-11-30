@@ -9,7 +9,7 @@ public class SkiaSharpImageValidator(IOptionsMonitor<ImageValidationOptions> opt
     public ImageValidationResult IsValid(byte[] bytes, string optionsName)
     {
         var specificOptions = options.Get(optionsName);
-
+        Console.WriteLine($"SIZE {bytes.Length} ");
         if (bytes.Length > specificOptions.MaxFileSize)
             return ImageValidationResult.SizeTooBig;
 
@@ -22,7 +22,11 @@ public class SkiaSharpImageValidator(IOptionsMonitor<ImageValidationOptions> opt
             using var codec = SKCodec.Create(stream);
 
             if (codec == null)
+            {
+                Console.WriteLine("Invalid CODEC");
                 return ImageValidationResult.WrongFormat;
+            }
+               
 
             var format = codec.EncodedFormat.ToString();
 
@@ -37,8 +41,9 @@ public class SkiaSharpImageValidator(IOptionsMonitor<ImageValidationOptions> opt
                 width > specificOptions.MaxWidth)
                 return ImageValidationResult.ResolutionTooBig;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            Console.WriteLine(ex);
             return ImageValidationResult.Invalid;
         }
 

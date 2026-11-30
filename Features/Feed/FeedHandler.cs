@@ -13,6 +13,7 @@ public class FeedHandler(AppDbContext context, IBlobStorage blobStorage)
     public async Task<PagedResponse<PostResponse>> Handle(FeedQuery request, CancellationToken ct)
     {
         var skip = request.Page * request.PageSize;
+        var totalCount = await context.Posts.CountAsync(ct);
         var posts = await context.Posts
             .AsNoTracking()
             .OrderByDescending(x => x.CreatedAt)
@@ -41,6 +42,7 @@ public class FeedHandler(AppDbContext context, IBlobStorage blobStorage)
             (
                 p.Id, p.CreatedAt,
                 p.Content,
+                null,
                 new AuthorResponse(p.Author.Username, p.Author.Username, authorAvatarUrl)
             ));
         }
@@ -50,8 +52,9 @@ public class FeedHandler(AppDbContext context, IBlobStorage blobStorage)
             Items = result,
             PageSize = request.PageSize,
             Page = request.Page,
-            HasNext = true,
-            HasPrevious = true
+            Total = totalCount,
+            HasPrevious = request.Page > 0,
+            HasNext = (request.Page + 1) * request.PageSize < totalCount
         };
     }
 }

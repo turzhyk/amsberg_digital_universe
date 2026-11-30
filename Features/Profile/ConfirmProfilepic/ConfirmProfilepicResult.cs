@@ -2,5 +2,5 @@
 
 public enum ConfirmProfilepicResult
 {
-    Success, TooBig, WrongType, NotFound
+    Success, TooBig, WrongType, NotFound, Invalid
 }
