@@ -18,7 +18,7 @@ public class Post
     public bool Edited { get; private set; } = false;
     public int LikeCount { get; private set; }
     public int CommentsCount { get; private set; }
-    public List<string>? ImageUrls { get; private set; }
+    public List<string>? ImageKeys { get; private set; }
     public byte[] RowVersion { get; set; } = null!;
 
     public static Post CreateDraft(Guid idempotencyKey, Guid authorId, DateTime now) => new()
@@ -37,7 +37,7 @@ public class Post
     public BuildResult Build(string? content, DateTime now, List<string>? images, DateTime? delayedDate)
     {
         Content = content;
-        ImageUrls = images;
+        ImageKeys = images;
         IsDraft = false;
         if (delayedDate <= now)
             return BuildResult.InvalidContent;
@@ -61,5 +61,17 @@ public class Post
             DelayedPublishDate = newPublishDate;
         if (IsDelayed && now > DelayedPublishDate)
             Edited = true;
+    }
+
+    public int ImageCount() => ImageKeys?.Count ?? 0;
+
+    public void AddImages(List<string> images)
+    {
+        if (!IsDraft)
+            return;
+        if (ImageKeys is null)
+            ImageKeys = images;
+        else
+            ImageKeys.AddRange(images);
     }
 }

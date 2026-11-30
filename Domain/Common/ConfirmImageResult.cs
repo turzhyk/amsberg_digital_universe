@@ -1,6 +1,6 @@
 ﻿namespace Amsberg_digital_universe.Features.Profile.ConfirmProfilepic;
 
-public enum ConfirmProfilepicResult
+public enum ConfirmImageResult
 {
     Success, TooBig, WrongType, NotFound, Invalid
 }

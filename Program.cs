@@ -4,6 +4,7 @@ using Amsberg_digital_universe.Domain;
 using Amsberg_digital_universe.Domain.Common;
 using Amsberg_digital_universe.Domain.Common.Storage;
 using Amsberg_digital_universe.Domain.Extensions;
+using Amsberg_digital_universe.Domain.Post;
 using Amsberg_digital_universe.Features.Auth;
 using Amsberg_digital_universe.Features.Auth.Register;
 using Amsberg_digital_universe.Features.Feed;
@@ -26,6 +27,7 @@ AuthOptions jwtOptions = builder.Configuration.GetSection("Jwt").Get<AuthOptions
 builder.Services.Configure<HasherOptions>(builder.Configuration.GetSection("Hasher"));
 builder.Services.Configure<AuthOptions>(builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<BlobStorageOptions>(builder.Configuration.GetSection("BlobStorage"));
+builder.Services.Configure<PostOptions>(builder.Configuration.GetSection("PostOptions"));
 builder.Services.Configure<ImageValidationOptions>(nameof(ImageValidationProperty.Avatar),builder.Configuration.GetSection("ImageValidation:Avatar"));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>

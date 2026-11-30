@@ -13,9 +13,9 @@ public class ConfirmProfilepicHandler(
     IBlobStorage blobStorage,
     IImageValidator valiador,
     IOptionsMonitor<ImageValidationOptions> options)
-    : IRequestHandler<ConfirmProfilepicCommand, ConfirmProfilepicResult>
+    : IRequestHandler<ConfirmProfilepicCommand, ConfirmImageResult>
 {
-    public async Task<ConfirmProfilepicResult> Handle(ConfirmProfilepicCommand command, CancellationToken ct)
+    public async Task<ConfirmImageResult> Handle(ConfirmProfilepicCommand command, CancellationToken ct)
     {
         var specOptions = options.Get("Avatar");
         var profileId = await context.GetProfileId(command.UserId, ct);
@@ -27,7 +27,7 @@ public class ConfirmProfilepicHandler(
             .Where(x => x.AuthorId == profileId && x.Key == command.Key && x.Status == StorageFileStatus.Pending)
             .FirstOrDefaultAsync(ct);
         if (profile is null || storageFile is null)
-            return ConfirmProfilepicResult.NotFound;
+            return ConfirmImageResult.NotFound;
 
 
         var blobProps = await blobStorage.GetPropertiesAsync("staging", command.Key, ct);
@@ -35,13 +35,13 @@ public class ConfirmProfilepicHandler(
         {
             storageFile.Reject();
             await context.SaveChangesAsync(ct);
-            return ConfirmProfilepicResult.NotFound;
+            return ConfirmImageResult.NotFound;
         }
         if (blobProps.ContentLength > specOptions.MaxFileSize)
         {
             storageFile.Reject();
             await context.SaveChangesAsync(ct);
-            return ConfirmProfilepicResult.TooBig;
+            return ConfirmImageResult.TooBig;
         }
 
         var download = await blobStorage.GetFileAsync("staging", command.Key, ct);
@@ -54,11 +54,11 @@ public class ConfirmProfilepicHandler(
             Console.WriteLine("Invalid avatar", validationResult);
             return validationResult switch
             {
-                ImageValidationResult.SizeTooBig => ConfirmProfilepicResult.TooBig,
-                ImageValidationResult.ResolutionTooBig => ConfirmProfilepicResult.TooBig,
-                ImageValidationResult.WrongFormat => ConfirmProfilepicResult.WrongType,
-                ImageValidationResult.Invalid => ConfirmProfilepicResult.Invalid,
-                _=> ConfirmProfilepicResult.NotFound
+                ImageValidationResult.SizeTooBig => ConfirmImageResult.TooBig,
+                ImageValidationResult.ResolutionTooBig => ConfirmImageResult.TooBig,
+                ImageValidationResult.WrongFormat => ConfirmImageResult.WrongType,
+                ImageValidationResult.Invalid => ConfirmImageResult.Invalid,
+                _=> ConfirmImageResult.NotFound
             };
         }
 
@@ -73,6 +73,6 @@ public class ConfirmProfilepicHandler(
 
         storageFile.ConfirmUpload();
         await context.SaveChangesAsync(ct);
-        return ConfirmProfilepicResult.Success;
+        return ConfirmImageResult.Success;
     }
 }
