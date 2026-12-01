@@ -9,8 +9,9 @@ public static class ConfirmPostImagesEndpoint
 {
     public static void AddRoute(IEndpointRouteBuilder app)
     {
-        app.MapPost("/{id}/images/confirm",
-            async (ConfirmPostImagesRequest request, [FromRoute] Guid postId, ClaimsPrincipal user, ISender sender,
+        app.MapPost("{postId}/images/confirm",
+            async ([FromBody] ConfirmPostImagesRequest request, [FromRoute] Guid postId, ClaimsPrincipal user,
+                ISender sender,
                 CancellationToken ct) =>
             {
                 var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;

@@ -8,13 +8,14 @@ public static class PostImageUploadLinkEndpoint
 {
     public static void AddRoute(IEndpointRouteBuilder app)
     {
-        app.MapGet("/{id}/images/upload-urls",
-            async (PostImageUploadLinkRequest request, ClaimsPrincipal user, [FromRoute] Guid postId, ISender sender, CancellationToken ct) =>
+        app.MapGet("{postId}/images/upload-urls",
+            async ([FromBody] PostImageUploadLinkRequest request, ClaimsPrincipal user, [FromRoute] Guid postId, ISender sender,
+                CancellationToken ct) =>
             {
                 var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (userId is null)
                     return Results.Unauthorized();
-                var command = new PostImageUploadLinkCommand(Guid.Parse(userId),postId, request.Images);
+                var command = new PostImageUploadLinkCommand(Guid.Parse(userId), postId, request.Images);
                 var result = await sender.Send(command, ct);
                 return Results.Ok(result);
             });

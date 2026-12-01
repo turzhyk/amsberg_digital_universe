@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Amsberg_digital_universe.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261124150509_Init")]
+    [Migration("20261130191444_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -133,7 +133,7 @@ namespace Amsberg_digital_universe.Migrations
                     b.Property<Guid>("IdempotencyKey")
                         .HasColumnType("uniqueidentifier");
 
-                    b.PrimitiveCollection<string>("ImageUrls")
+                    b.PrimitiveCollection<string>("ImageKeys")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDelayed")

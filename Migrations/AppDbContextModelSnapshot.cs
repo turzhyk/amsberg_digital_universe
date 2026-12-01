@@ -130,7 +130,7 @@ namespace Amsberg_digital_universe.Migrations
                     b.Property<Guid>("IdempotencyKey")
                         .HasColumnType("uniqueidentifier");
 
-                    b.PrimitiveCollection<string>("ImageUrls")
+                    b.PrimitiveCollection<string>("ImageKeys")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDelayed")
