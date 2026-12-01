@@ -1,8 +1,8 @@
-﻿using Microsoft.Extensions.Options;
-
-namespace Amsberg_digital_universe.Domain.Common.Storage;
-
+﻿using Amsberg_digital_universe.Domain.Common.Storage;
+using Microsoft.Extensions.Options;
 using SkiaSharp;
+
+namespace Amsberg_digital_universe.Infrastructure.Validation;
 
 public class SkiaSharpImageValidator(IOptionsMonitor<ImageValidationOptions> options) : IImageValidator
 {

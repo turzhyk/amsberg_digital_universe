@@ -3,6 +3,7 @@ using Amsberg_digital_universe.Domain.Post;
 using Amsberg_digital_universe.Features.Posts.GetPostImageUploadLink;
 using Amsberg_digital_universe.Infrastructure.Extensions;
 using Amsberg_digital_universe.Infrastructure.Persistence;
+using Amsberg_digital_universe.Infrastructure.Storage;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -29,7 +30,7 @@ public class PostImageUploadLinkHandler(
         var post = await context.Posts.FirstOrDefaultAsync(x => x.Id == command.PostId && x.ProfileId == profileId, ct);
         if (post is null)
             throw new UnauthorizedAccessException();
-        var allowedImageCount = _options.MaxImageCount - post.ImageCount();
+        var allowedImageCount = post.AvailableImageCount(_options.MaxImageCount);
         if (allowedImageCount <= 0)
             throw new ArgumentException();
 

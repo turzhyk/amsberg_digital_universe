@@ -13,6 +13,7 @@ using Amsberg_digital_universe.Features.Profile;
 using Amsberg_digital_universe.Infrastructure.Auth;
 using Amsberg_digital_universe.Infrastructure.Persistence;
 using Amsberg_digital_universe.Infrastructure.Storage;
+using Amsberg_digital_universe.Infrastructure.Validation;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

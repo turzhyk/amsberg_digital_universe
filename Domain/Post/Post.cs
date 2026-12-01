@@ -65,13 +65,25 @@ public class Post
 
     public int ImageCount() => ImageKeys?.Count ?? 0;
 
-    public void AddImages(List<string> images)
+    public int AvailableImageCount(int maxCount) => maxCount - ImageCount();
+
+    public PostImageUploadResult AddImages(List<string> images, int maxCount)
     {
         if (!IsDraft)
-            return;
+            return PostImageUploadResult.NotAllowed;
         if (ImageKeys is null)
+        {
+            if (images.Count > maxCount)
+                return PostImageUploadResult.TooMany;
             ImageKeys = images;
+            return PostImageUploadResult.Success;
+        }
         else
+        {
+            if (ImageKeys.Count + images.Count > maxCount)
+                return PostImageUploadResult.TooMany;
             ImageKeys.AddRange(images);
+            return PostImageUploadResult.Success;
+        }
     }
 }

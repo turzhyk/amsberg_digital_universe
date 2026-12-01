@@ -1,4 +1,4 @@
-﻿namespace Amsberg_digital_universe.Domain.Common;
+﻿namespace Amsberg_digital_universe.Infrastructure.Validation;
 
 public class ImageValidationOptions
 {

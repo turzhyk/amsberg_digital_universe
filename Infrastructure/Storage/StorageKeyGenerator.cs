@@ -1,4 +1,4 @@
-﻿namespace Amsberg_digital_universe.Domain.Common.Storage;
+﻿namespace Amsberg_digital_universe.Infrastructure.Storage;
 
 public static class StorageKeyGenerator
 {
